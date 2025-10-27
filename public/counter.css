@@ -1,0 +1,74 @@
+:root { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: 'Courier New', Courier, monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.panel {
+  width: min(90vw, 380px);
+  background: #111a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 24px 20px;
+  box-sizing: border-box;
+}
+
+.label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  background: #0b0b0b;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #888;
+  outline: none;
+}
+
+/* Контейнер цифр */
+.wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+}
+
+/* Контейнер цифр — горизонтально, по центру */
+.wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: var(--gap, 10px);
+}
+
+/* Каждая цифра — фикс. размер, свечение не режем */
+.cell {
+  position: relative;
+  width: var(--digit, 96px);   /* можно не трогать, берём из JS */
+  height: var(--digit, 96px);
+  overflow: visible;
+  background: transparent;
+}
+
+.stack { display: none; } /* на всякий случай — больше не используем прокрутку */

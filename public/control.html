@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Counter Control</title>
+  <link rel="stylesheet" href="/counter.css" />
+</head>
+<body>
+  <div class="panel">
+    <label for="inp" class="label">CURRENT MMR:</label>
+    <input id="inp" type="text" class="input" placeholder="0" />
+  </div>
+
+  <script>
+    // подключаемся к серверу как раньше
+    const ws = new WebSocket('ws://localhost:3000');
+    const inp = document.getElementById('inp');
+
+    ws.addEventListener('open', () => {
+      // ок
+    });
+
+    // при подключении сервер шлёт текущее значение — заполняем поле
+    ws.addEventListener('message', (ev) => {
+      try {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === 'init') inp.value = msg.value || '';
+      } catch {}
+    });
+
+    function send() {
+      const value = String(inp.value || '');
+      ws.send(JSON.stringify({ type: 'set', value }));
+    }
+
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') send();
+    });
+  </script>
+</body>
+</html>

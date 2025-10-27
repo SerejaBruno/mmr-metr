@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Counter Display</title>
+  <link rel="stylesheet" href="/counter.css" />
+  <script src="/config.js"></script>
+  <script src="/counter.js"></script>
+  <style> body { background: transparent; } </style>
+</head>
+<body>
+  <div id="mount" style="display:flex;align-items:center;justify-content:center;min-height:100vh"></div>
+
+  <script>
+    const counter = window.createCounter(document.getElementById('mount'));
+
+    const ws = new WebSocket('ws://localhost:3000');
+    ws.addEventListener('message', (ev) => {
+      const msg = JSON.parse(ev.data);
+      if (msg.type === 'init') counter.setValue(msg.value);
+      if (msg.type === 'update') counter.setValue(msg.value);
+    });
+  </script>
+</body>
+</html>
